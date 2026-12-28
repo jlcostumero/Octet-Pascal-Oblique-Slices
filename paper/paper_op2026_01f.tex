@@ -1,0 +1,360 @@
+% ============================================================================
+% OP-2026-01F — Official Mathematical Working Paper Template (Octet-Pascal-Research)
+% Standalone satellite study (outside main cluster roadmap / excluded from OP-2026-FIN).
+% Compilation: Tectonic 0.17.0.
+% ============================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=2.1cm,bottom=2.1cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[sort&compress,numbers]{natbib}
+\usepackage{xurl}
+\usepackage{placeins}
+\usepackage[colorlinks=true,
+            linkcolor=MidnightBlue,
+            citecolor=MidnightBlue,
+            urlcolor=MidnightBlue,
+            pdfauthor={José Luis Costumero Burgos},
+            pdftitle={Exact Positivity Thresholds in Two Infinite Families of Oblique Planar Slices of the d-Dimensional GRZ Family}]{hyperref}
+\usepackage{cleveref}
+
+% Mathematical theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% SSOT: algorithmically generated macros from summary_metrics.json
+% TECTONIC RULE: strictly alphabetical macro names (no digits, hyphens, or underscores).
+\input{metrics_macros.tex}
+
+% --- HEADERS & FOOTERS ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small \textit{Preprint Working Paper $\cdot$ Experimental Mathematics \& Analytic Combinatorics}}
+\fancyhead[R]{\small \textbf{OP-2026-01F} $\cdot$ \today}
+\fancyfoot[L]{\small \textit{JL Costumero Burgos $\cdot$ Oblique Planar Slices of the GRZ Family}}
+\fancyfoot[R]{\small Page \thepage}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{3.5pt}
+\emergencystretch 3em
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{../data/}}
+
+\begin{document}
+
+% --- METADATA HEADER ---
+\begin{flushleft}
+{\footnotesize \textbf{WORKING PAPER SERIES $\cdot$ INDEPENDENT SATELLITE PAPER} $\cdot$ \textbf{OP-2026-01F}} \\
+{\footnotesize Date: \today{} $\cdot$ Preprint Draft v1.0 $\cdot$ License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
+\end{flushleft}
+\vspace{0.6em}
+\hrule height 1.2pt
+\vspace{1.0em}
+
+% --- TITLE & AUTHOR ---
+\begin{center}
+{\LARGE \textbf{Exact Positivity Thresholds in Two Infinite Families of Oblique Planar Slices of the $d$-Dimensional GRZ Family}}\\[0.7em]
+{\normalsize \textbf{José Luis Costumero Burgos}\footnote{Independent Researcher, Madrid, Spain. ORCID: \href{https://orcid.org/0009-0009-6913-6954}{0009-0009-6913-6954}. All exact arithmetic scripts, verification tests, datasets, and reproducible figures are prepared for open archive in the accompanying repository (see Data and Code Availability).}}\\[0.3em]
+{\small \textit{Independent Mathematical Research $\cdot$ Madrid, Spain}}\\[0.3em]
+{\small \today}
+\end{center}
+\vspace{0.8em}
+
+% --- STRUCTURED ABSTRACT ---
+\begin{center}
+\begin{minipage}{0.94\textwidth}
+\small
+\noindent\textbf{Abstract.}
+We study the Taylor coefficient positivity of univariate oblique planar slices
+\[
+S_{\alpha,\mathbf{w}}(n) = [t^n]\, G_\alpha(t^{w_1},\dots,t^{w_d}), \qquad
+G_\alpha(x_1,\dots,x_d) = \frac{1}{1 - \sum_{i=1}^d x_i + \alpha\prod_{i=1}^d x_i},
+\]
+indexed by primitive weight vectors $\mathbf{w} = (w_1,\dots,w_d) \in \mathbb{Z}_{>0}^d$ ($d \ge 3$).
+Let $\alpha_{\mathrm{pos}}(\mathbf{w})$ be the supremum of real $\alpha$ such that $S_{\alpha,\mathbf{w}}(n) \ge 0$ for all $n \ge 0$, and let $\alpha_*(\mathbf{w}) \ge (d-1)^{d-1}$ be the double positive real root threshold of $P_{\alpha,\mathbf{w}}(t) = 1 - \sum_{i=1}^d t^{w_i} + \alpha t^W$ ($W = \sum_i w_i$).
+After proving that positivity is downward-closed in $\alpha$ (\cref{lem:mono}), we determine $\alpha_{\mathrm{pos}}(\mathbf{w})$ exactly for two infinite families valid in every dimension $d \ge 3$:
+(i) for $\mathbf{w} = (1,\dots,1,m)$ ($m \ge 1$), $\alpha_{\mathrm{pos}}(\mathbf{w}) = \alpha_*(\mathbf{w})$ via an explicit renewal decomposition $P_{\alpha_*,\mathbf{w}}(sz)/(1-z) = 1 - D(z)$ with $D \ge 0$ and $D(1) = 1$ (\cref{thm:A});
+(ii) for $\mathbf{w} = (k,\dots,k,m)$ ($k \ge 2$, $m > k$, $\gcd(k,m)=1$), the complete factorization $P_{\alpha_c,\mathbf{w}}(t) = (1-u)(1 - t^m \sum_{j=0}^{d-2} u^j)$ with $u=(d-1)t^k$ and $\alpha_c=(d-1)^{d-1}$, combined with implicit differentiation, Pringsheim's theorem, and monotonicity, gives $\alpha_{\mathrm{pos}}(\mathbf{w}) = \alpha_c < \alpha_*(\mathbf{w})$ exactly (\cref{thm:B}).
+In the complementary regime $m < k$, we disprove $\alpha_{\mathrm{pos}} = \alpha_*$ with the explicit counterexample $\mathbf{w}=(7,7,3)$ (\cref{prop:773}). We also analyze cumulative volumes, boundary asymptotics of $(1,1,\varepsilon)$ as $\varepsilon \to 0^+$, the phase diagram on $\Delta_2$, and rational resonances such as $(1,2,3)$ ($\alpha_* = 297/64$).
+\vspace{0.5em}
+
+\noindent\textbf{Keywords:} rational generating functions; coefficient positivity; oblique planar slices; Pringsheim's theorem; renewal sequences; Gillis--Reznick--Zeilberger family \\
+\noindent\textbf{MSC 2020:} 05A15; 30B10; 11B37; 26C10
+\end{minipage}
+\end{center}
+\vspace{0.7em}
+\hrule height 0.6pt
+\vspace{0.9em}
+
+% ============================================================================
+\section{Introduction}
+The positivity of multivariate Taylor coefficients of rational functions of the form
+\begin{equation}\label{eq:grz}
+G_\alpha(x_1,\dots,x_d) = \frac{1}{1 - \sum_{i=1}^d x_i + \alpha \prod_{i=1}^d x_i}
+\end{equation}
+is a classical topic initiated by Askey and Gasper~\cite{AskeyGasper1977} (for $d=3$, $\alpha=4$) and Gillis, Reznick, and Zeilberger~\cite{GRZ1983}, and further developed in connection with diagonal sequences by Straub and Zudilin~\cite{StraubZudilin2015}.
+Earlier standalone papers by the author studied the symmetric layer sum $(1,1,1)$ and the central diagonal of the $d=3$ family~\cite{OP202601,OP202601B}.
+In particular, the symmetric slice satisfies $S_{4,(1,1,1)}(n) = a(n+1)$ for all $n \ge 0$, where $a(n) = ((3n+1)2^n - (-1)^n)/9$ is OEIS sequence~\cite{OEISA045883} (giving $1, 3, 9, 23, 57, \dots$).
+
+Here we fix~\eqref{eq:grz} in arbitrary dimension $d \ge 3$ and vary the direction of a planar slice $\mathbf{w}\cdot\mathbf{r} = n$ with positive integer weights $\mathbf{w} = (w_1,\dots,w_d) \in \mathbb{Z}_{>0}^d$ and $W = \sum_{i=1}^d w_i$.
+The generating function of the slice sums $S_{\alpha,\mathbf{w}}(n) = \sum_{\mathbf{w}\cdot\mathbf{r}=n} [x_1^{r_1}\cdots x_d^{r_d}]G_\alpha$ is univariate rational:
+\begin{equation}\label{eq:slice_gf}
+G_{\alpha,\mathbf{w}}(t) = \frac{1}{P_{\alpha,\mathbf{w}}(t)}, \qquad P_{\alpha,\mathbf{w}}(t) = 1 - \sum_{i=1}^d t^{w_i} + \alpha\, t^W.
+\end{equation}
+Degenerate vectors with a zero component (e.g.\ $\mathbf{w}=(1,1,0)$) yield $P_{\alpha,(1,1,0)}(t) = \alpha t^2 - 2t$, which lacks a constant term and does not define a power series at the origin. We therefore restrict to $\mathbf{w} \in \mathbb{Z}_{>0}^d$.
+
+Define the positivity threshold and the double positive real root threshold by
+\begin{align*}
+\alpha_{\mathrm{pos}}(\mathbf{w}) &= \sup\{\alpha \in \mathbb{R} : S_{\alpha,\mathbf{w}}(n) \ge 0 \text{ for all } n \ge 0\},\\
+\alpha_*(\mathbf{w}) &= \max_{t > 0} \frac{\sum_{i=1}^d t^{w_i} - 1}{t^W}.
+\end{align*}
+By Pringsheim's theorem, $\alpha_{\mathrm{pos}}(\mathbf{w}) \le \alpha_*(\mathbf{w})$ always holds, because for $\alpha > \alpha_*(\mathbf{w})$ the denominator $P_{\alpha,\mathbf{w}}(t)$ is strictly positive on $(0,\infty)$ and has no positive real singularity.
+Our main theorems show that equality holds for $\mathbf{w}=(1,\dots,1,m)$, whereas strict inequality $\alpha_{\mathrm{pos}}(\mathbf{w}) = (d-1)^{d-1} < \alpha_*(\mathbf{w})$ holds for $\mathbf{w}=(k,\dots,k,m)$ whenever $k \ge 2$, $m > k$, and $\gcd(k,m) = 1$.
+
+% ============================================================================
+\section{Definitions and Preliminaries}
+\begin{lemma}[Downward monotonicity of positivity]\label{lem:mono}
+If $G_{\alpha_0,\mathbf{w}}(t)$ has all Taylor coefficients non-negative and $\alpha < \alpha_0$, then $G_{\alpha,\mathbf{w}}(t)$ also has all Taylor coefficients non-negative. In particular, $S_{\alpha,\mathbf{w}}(n) \ge 0$ for all $n \ge 0$ if and only if $\alpha \le \alpha_{\mathrm{pos}}(\mathbf{w})$.
+\end{lemma}
+\begin{proof}
+Since $P_{\alpha,\mathbf{w}}(t) = P_{\alpha_0,\mathbf{w}}(t) - (\alpha_0 - \alpha)t^W$, we have the formal power series identity
+\[
+G_{\alpha,\mathbf{w}}(t) = \frac{G_{\alpha_0,\mathbf{w}}(t)}{1 - (\alpha_0 - \alpha)t^W G_{\alpha_0,\mathbf{w}}(t)}
+= G_{\alpha_0,\mathbf{w}}(t) \sum_{r=0}^{\infty} (\alpha_0 - \alpha)^r t^{rW} G_{\alpha_0,\mathbf{w}}(t)^r.
+\]
+Because $\alpha_0 - \alpha > 0$ and $G_{\alpha_0,\mathbf{w}}$ has non-negative coefficients, every term on the right-hand side is non-negative. Moreover, each coefficient $S_{\alpha,\mathbf{w}}(n)$ is a polynomial (hence continuous) in $\alpha$, so the set $\{\alpha : S_{\alpha,\mathbf{w}}(n) \ge 0\;\forall\,n\ge 0\}$ is closed and the supremum $\alpha_{\mathrm{pos}}(\mathbf{w})$ is attained.
+\end{proof}
+
+\begin{lemma}[Scale invariance, angular barrier, and Askey--Gasper bound]\label{lem:barrier}
+Let $d \ge 3$ and $\mathbf{w} \in \mathbb{R}_{>0}^d$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item For every $c > 0$, $\alpha_*(c\mathbf{w}) = \alpha_*(\mathbf{w})$. Hence $\alpha_*$ depends only on the direction of $\mathbf{w}$ in the open simplex $\Delta_{d-1}$.
+  \item $\alpha_*(\mathbf{w}) \ge \alpha_c := (d-1)^{d-1}$, with equality if and only if $w_1 = \dots = w_d$.
+  \item For $d=3$ and every $\mathbf{w} \in \mathbb{Z}_{>0}^3$, $\alpha_{\mathrm{pos}}(\mathbf{w}) \ge 4$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Substituting $t \mapsto t^{1/c}$ leaves the supremum unchanged.
+(2) Set $u_i = t^{w_i} > 0$ and $r = (\prod_{i=1}^d u_i)^{1/d} = t^{W/d}$. By AM--GM, $\sum_{i=1}^d u_i \ge d\,r$, with equality if and only if all $u_i$ coincide. Thus
+\[
+\alpha_*(\mathbf{w}) \ge \max_{r > 0} \frac{d\,r - 1}{r^d}.
+\]
+Since $\frac{d}{dr}(dr^{1-d}-r^{-d}) = d\,r^{-d-1}(1 - (d-1)r)$, the unique maximum occurs at $r = 1/(d-1)$, giving $(d-1)^{d-1}$. Equality requires $t^{w_1}=\dots=t^{w_d}$ at $r=1/(d-1)<1$, hence $w_1=\dots=w_d$.
+(3) By Askey--Gasper~\cite{AskeyGasper1977}, all Taylor coefficients of $G_4(x,y,z)$ are non-negative, and every slice $S_{4,\mathbf{w}}(n)$ is a finite sum of such coefficients.
+\end{proof}
+
+% ============================================================================
+\section{Analytical Results}
+
+\begin{theorem}[Exact positivity for $\mathbf{w} = (1,\dots,1,m)$]\label{thm:A}
+For every $d \ge 3$ and every integer $m \ge 1$, let $\mathbf{w} = (1,\dots,1,m)$ ($d-1$ copies of $1$). Then
+\[
+\alpha_{\mathrm{pos}}(\mathbf{w}) = \alpha_*(\mathbf{w}).
+\]
+\end{theorem}
+\begin{proof}
+Set $W = (d-1) + m$. At $\alpha = \alpha_*(\mathbf{w})$, the double positive root $s > 0$ satisfies $P(s) = P'(s) = 0$. Eliminating $\alpha$ yields $s P'(s) - W P(s) = 0$, i.e., $Q(s) = 0$, where
+\[
+Q(t) = (d-1)(W-1)t + (d-1)t^m - W.
+\]
+Clearly $Q(0) = -W < 0$ and $Q'(t) > 0$ for all $t > 0$, so $s$ is the unique positive root of $Q$.
+For $m = 1$, $Q(t) = d(d-1)t - d$ gives $s = 1/(d-1)$, so $1 - ds = -1/(d-1) < 0$.
+For $m \ge 2$, evaluating $Q$ at $t = 1/(d-1)$ gives
+\[
+Q\!\left(\frac{1}{d-1}\right) = (W - 1) + (d-1)^{1-m} - W = (d-1)^{1-m} - 1 < 0.
+\]
+Since $Q$ is strictly increasing, it follows that $s > 1/(d-1)$, and hence $1 - (d-1)s < 0$.
+
+Now consider the rescaled polynomial $P_{\alpha_*,\mathbf{w}}(sz) = 1 - (d-1)s z - s^m z^m + \alpha_* s^W z^W$, which has a double root at $z = 1$.
+Let $c_n = \sum_{j=0}^n [z^j] P_{\alpha_*,\mathbf{w}}(sz)$ be the partial sums of its coefficients. Then $c_0 = 1$, $c_W = P(s) = 0$, and for every $1 \le n \le W-1$:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item if $m = 1$, $c_n = 1 - ds = -1/(d-1) < 0$;
+  \item if $m \ge 2$, $c_n = 1 - (d-1)s < 0$ for $1 \le n < m$, and $c_n = 1 - (d-1)s - s^m < 0$ for $m \le n < W$.
+\end{itemize}
+Therefore we may write
+\[
+\frac{P_{\alpha_*,\mathbf{w}}(sz)}{1-z} = 1 - D(z), \qquad D(z) = \sum_{n=1}^{W-1} (-c_n)\, z^n.
+\]
+Every coefficient of $D(z)$ is strictly positive, and $D(1) = 1$ because $z=1$ is a double root of $P_{\alpha_*,\mathbf{w}}(sz)$.
+Hence
+\[
+\frac{1}{P_{\alpha_*,\mathbf{w}}(sz)} = \frac{1}{(1-z)(1-D(z))} = \left(\sum_{n=0}^\infty z^n\right)\!\left(\sum_{r=0}^\infty D(z)^r\right)
+\]
+has exclusively non-negative coefficients. Rescaling back by $z = t/s$ preserves non-negativity, so $\alpha_{\mathrm{pos}}(\mathbf{w}) \ge \alpha_*(\mathbf{w})$.
+Combined with Pringsheim's upper bound $\alpha_{\mathrm{pos}}(\mathbf{w}) \le \alpha_*(\mathbf{w})$, we conclude $\alpha_{\mathrm{pos}}(\mathbf{w}) = \alpha_*(\mathbf{w})$.
+\end{proof}
+
+\begin{theorem}[Complete factorization and symmetry breaking for $\mathbf{w} = (k,\dots,k,m)$]\label{thm:B}
+Let $d \ge 3$, $c = d-1 \ge 2$, $\alpha_c = c^c$, and $\mathbf{w} = (k,\dots,k,m)$ ($c$ copies of $k$) with integers $k \ge 2$, $m > k$, and $\gcd(k,m) = 1$. Then
+\[
+\alpha_{\mathrm{pos}}(\mathbf{w}) = \alpha_c < \alpha_*(\mathbf{w}).
+\]
+\end{theorem}
+\begin{proof}
+\emph{Step 1: Non-negativity at $\alpha = \alpha_c$.}
+Put $u = c t^k$. Direct expansion verifies the complete factorization
+\begin{equation}\label{eq:thmB_fact}
+P_{\alpha_c,\mathbf{w}}(t) = 1 - c t^k - t^m + c^c t^{ck+m}
+= (1 - u)\!\left(1 - t^m \sum_{j=0}^{c-1} u^j\right).
+\end{equation}
+Indeed, $(1-u)\sum_{j=0}^{c-1} u^j = 1 - u^c = 1 - c^c t^{ck}$, so the right-hand side equals $(1-u) - t^m(1-u^c) = 1 - c t^k - t^m + c^c t^{ck+m}$.
+Both $(1-u)^{-1} = \sum_{r\ge 0} c^r t^{kr}$ and $(1 - t^m \sum_{j=0}^{c-1} u^j)^{-1}$ have non-negative Taylor coefficients, so their product $G_{\alpha_c,\mathbf{w}}(t)$ is non-negative. Thus $\alpha_{\mathrm{pos}}(\mathbf{w}) \ge \alpha_c$.
+
+\emph{Step 2: Immediate loss of positivity for $\alpha > \alpha_c$.}
+At $\alpha = \alpha_c$, the factor $1 - ct^k = 0$ yields $k$ simple roots on the circle $|t| = r := c^{-1/k}$, namely $t_j = r e^{2\pi i j/k}$ for $j = 0,1,\dots,k-1$.
+They are simple roots of $P_{\alpha_c,\mathbf{w}}$ because the second factor evaluates to $1 - c t_j^m \ne 0$, since $|c t_j^m| = c^{1 - m/k} < 1$ for $m > k$.
+Let $t_j(\alpha)$ denote the analytic continuation of $t_j$ for $\alpha$ near $\alpha_c$. Implicit differentiation of $P(t,\alpha) = 1 - c t^k - t^m + \alpha t^{ck+m} = 0$ at $\alpha = \alpha_c$ (where $c t_j^k = 1$ and $\alpha_c t_j^{ck} = 1$) gives
+\[
+\left.\frac{1}{t_j}\frac{dt_j}{d\alpha}\right|_{\alpha=\alpha_c}
+= -\frac{t_j^{ck+m}}{-k\,c t_j^k - m t_j^m + (ck+m)\alpha_c t_j^{ck+m}}
+= \frac{1}{\alpha_c k}\,\frac{z_j}{1 - c z_j},
+\]
+where $z_j = t_j^m = \rho e^{i\phi_j}$, $\rho = c^{-m/k}$, and $\phi_j = 2\pi j m/k$.
+Taking real parts yields $\left.\frac{d\ln|t_j|}{d\alpha}\right|_{\alpha=\alpha_c} = \frac{1}{\alpha_c k}\operatorname{Re}\!\left(\frac{z_j}{1-cz_j}\right)$.
+Comparing $t_0$ ($\phi_0 = 0$) with any rotated root $t_j$ ($1 \le j \le k-1$), we obtain
+\begin{equation}\label{eq:deriv_diff}
+\operatorname{Re}\!\left(\frac{\rho}{1 - c\rho} - \frac{z_j}{1 - c z_j}\right)
+= \frac{\rho\,(1 - \cos\phi_j)\,(1 + c\rho)}{(1 - c\rho)\,\bigl(1 - 2c\rho\cos\phi_j + c^2\rho^2\bigr)}.
+\end{equation}
+Since $\gcd(k,m)=1$, we have $\phi_j \not\equiv 0 \pmod{2\pi}$ for all $1 \le j \le k-1$, so $1 - \cos\phi_j > 0$.
+Because $m > k$, we have $c\rho = c^{1-m/k} < 1$, so $1 - c\rho > 0$ and the right-hand side of~\eqref{eq:deriv_diff} is strictly positive.
+Consequently, for all $\alpha > \alpha_c$ sufficiently close to $\alpha_c$, every rotated root satisfies $|t_j(\alpha)| < t_0(\alpha)$ ($j \ne 0$).
+
+Moreover, for any $t \in (0, r]$ and $\alpha > \alpha_c$, we have $P_{\alpha,\mathbf{w}}(t) > P_{\alpha_c,\mathbf{w}}(t) \ge 0$, so $P_{\alpha,\mathbf{w}}$ has no real positive root in $(0, r]$.
+Since $t_0(\alpha)$ is a simple root moving strictly right of $r$ for $\alpha > \alpha_c$ close to $\alpha_c$ (as $d\ln t_0/d\alpha|_{\alpha_c} > 0$), $t_0(\alpha)$ is the smallest positive real root of $P_{\alpha,\mathbf{w}}$, and $|t_j(\alpha)| < t_0(\alpha)$ for every $1 \le j \le k-1$.
+Hence the radius of convergence of $G_{\alpha,\mathbf{w}}(t)$ is strictly smaller than its smallest positive real singularity. By Pringsheim's theorem, $S_{\alpha,\mathbf{w}}(n)$ has negative coefficients for every $\alpha > \alpha_c$ sufficiently close to $\alpha_c$.
+
+\emph{Step 3: Global conclusion.}
+By \cref{lem:mono}, non-negativity cannot reappear at any larger $\alpha > \alpha_c$. Therefore $\alpha_{\mathrm{pos}}(\mathbf{w}) = \alpha_c$, and \cref{lem:barrier} gives $\alpha_c < \alpha_*(\mathbf{w})$.
+\end{proof}
+
+\begin{proposition}[Counterexample in the regime $m < k$]\label{prop:773}
+For $\mathbf{w} = (7, 7, 3)$ ($d=3$, $k=7$, $m=3$), one has $4 \le \alpha_{\mathrm{pos}}(\mathbf{w}) < 4.4105366953 < \alpha_*(\mathbf{w}) \approx \AlphaStarSevenSevenThree$.
+\end{proposition}
+\begin{proof}
+The lower bound $4 \le \alpha_{\mathrm{pos}}((7,7,3))$ follows either from Step~1 of \cref{thm:B} (which does not require $m > k$) or from \cref{lem:barrier}(3).
+For the upper bound, exact rational evaluation of $S_{\alpha,(7,7,3)}(n)$ at $\alpha = 4.4105366953 < \alpha_*((7,7,3)) \approx 4.4105366955$ produces its first strictly negative coefficient at $n = \FirstNegSevenSevenThree$ (at $\alpha_*$, a competing complex conjugate pair has modulus $0.8666 < s \approx 0.8725$). By \cref{lem:mono}, $\alpha_{\mathrm{pos}}((7,7,3)) < 4.4105366953 < \alpha_*((7,7,3))$.
+\end{proof}
+
+\begin{corollary}[Cumulative volume threshold]\label{cor:vol}
+Consider the cumulative volume $T_{\alpha,\mathbf{w}}(n) = \sum_{j=0}^n S_{\alpha,\mathbf{w}}(j)$ with generating function $G_{\alpha,\mathbf{w}}(t)/(1-t)$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item In \cref{thm:A} ($\mathbf{w}=(1,\dots,1,m)$), $\alpha_{\mathrm{pos}}^T(\mathbf{w}) = \alpha_*(\mathbf{w})$.
+  \item In \cref{thm:B} ($\mathbf{w}=(k,\dots,k,m)$, $m > k$), $T_{\alpha_c,\mathbf{w}}(n) \ge 0$ for all $n \ge 0$, and $T_{\alpha,\mathbf{w}}(n)$ takes negative values for every $\alpha > \alpha_c$ sufficiently close to $\alpha_c$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Multiplying a non-negative series by $(1-t)^{-1}$ preserves non-negativity, so $\alpha_{\mathrm{pos}}^T(\mathbf{w}) \ge \alpha_{\mathrm{pos}}(\mathbf{w})$.
+For (1), take any $\alpha > \alpha_*(\mathbf{w})$. Then $P_{\alpha,\mathbf{w}}(t)$ has no positive real roots, and by Vieta's formulas the product of the moduli of its roots is $1/\alpha < 1$ (since $\alpha > \alpha_* \ge (d-1)^{d-1} > 1$). Hence at least one root has modulus strictly less than $1$, so the radius of convergence of $1/((1-t)P_{\alpha,\mathbf{w}}(t))$ is strictly less than $1$ and is determined by a non-positive singularity; by Pringsheim's theorem, $T_{\alpha,\mathbf{w}}(n)$ takes negative values.
+For (2), for $\alpha > \alpha_c$ sufficiently close to $\alpha_c$, the extra pole at $t=1$ lies strictly outside $|t_j(\alpha)| < t_0(\alpha) < 1$, so Pringsheim's theorem again yields negative coefficients for $T_{\alpha,\mathbf{w}}(n)$.
+\end{proof}
+
+\begin{remark}[The complementary regime $m < k$]
+When $m < k$, the identity~\eqref{eq:deriv_diff} flips sign because $c\rho = c^{1-m/k} > 1$. However, at $\alpha = \alpha_c$ the dominant root of $P_{\alpha_c,\mathbf{w}}$ is no longer on the circle $|t| = r$ (it belongs to the second factor $1 - t^m \sum_{j=0}^{c-1} u^j$), so~\eqref{eq:deriv_diff} does not by itself determine $\alpha_{\mathrm{pos}}(\mathbf{w})$ for $m < k$. We verified the algebraic identity~\eqref{eq:deriv_diff} across \ThmBDerivPassed/\ThmBDerivTested{} test cases spanning $d \in \{3,4,5\}$.
+\end{remark}
+
+% ============================================================================
+\section{Computational Methodology and Verification}
+All recurrence evaluations use exact arbitrary-precision Python \texttt{int} or \texttt{fractions.Fraction} arithmetic; symbolic factorizations and implicit derivatives are verified in \texttt{SymPy}. Root locations in $\mathbb{C}$ are computed via \texttt{numpy.roots} with bisection to $110$ iterations for $s$.
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{\cref{thm:A} check:} \ThmACasesPassed/\ThmACasesTested{} cases passed across $d \in \{3,4,5,6\}$ and $1 \le m \le 30$ ($s \ge 1/(d-1)$, $c_n < 0$, and $D(1)=1$).
+  \item \textbf{\cref{thm:B} check:} Symbolic factorization~\eqref{eq:thmB_fact} leaves remainder $0$ for $d \in \{3,4,5,6\}$; exact rational evaluation for $\mathbf{w}=(2,2,5)$ confirms no negative terms at $\alpha = 4$ (through $n=1000$), first negative term at $n = \FirstNegTwoTwoFiveFourZeroOne$ for $\alpha = 4.01$, and at $n = \FirstNegTwoTwoFiveStar$ for $\alpha = 4.834994 \approx \alpha_*$.
+  \item \textbf{Unit tests:} \texttt{tests/test\_oblique\_slices.py} passes 6/6 tests.
+\end{itemize}
+
+% ============================================================================
+\section{Experimental Results and Conjectures}
+\Cref{fig:simplex,fig:roots,fig:boundary} summarize the numerical phase structure:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \Cref{fig:simplex} displays all \SimplexTotalTriples{} primitive triples $1 \le w_1 \le w_2 \le w_3 \le 12$ (with $S_3$ permutations) on $\Delta_2$, showing \SimplexCountPosDouble{} cases with a dominant positive double root, \SimplexCountNegReal{} dominated by a negative real root, and \SimplexCountComplex{} dominated by a complex pair at $\alpha_*(\mathbf{w})$.
+  \item \Cref{fig:roots} visualizes the exact factorization~\eqref{eq:thmB_fact} at $\alpha_c = 4$ for $k=1,2,3$ on the critical circle $|t| = 2^{-1/k}$.
+  \item \Cref{fig:boundary} illustrates the boundary divergence of $\alpha_*(1,1,\varepsilon)$ as $\varepsilon \to 0^+$.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{fig1_simplex_phase_diagram.pdf}
+  \caption{Dominant singularity of $G_{\alpha_*,\mathbf{w}}(t)$ across all \SimplexTotalTriples{} primitive triples with $w_i \le 12$ on $\Delta_2$ ($d=3$), highlighting $(1,1,1)$ ($\alpha_*=4$) and $(1,2,3)$ ($\alpha_*=297/64$).}
+  \label{fig:simplex}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig2_roots_complex_plane.pdf}
+  \caption{Roots of $P_{4,\mathbf{w}}(t) = (1-2t^k)(1-t^m(1+2t^k))$ in $\mathbb{C}$ for $\mathbf{w}=(1,1,5)$, $(2,2,5)$, and $(3,3,11)$, showing the $k$ equally spaced roots on $|t| = 2^{-1/k}$.}
+  \label{fig:roots}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.94\textwidth]{fig3_boundary_asymptotics.pdf}
+  \caption{Divergence of $\alpha_*(1,1,\varepsilon)$ as $\varepsilon \to 0^+$ (left) and convergence of the asymptotic ratios (right).}
+  \label{fig:boundary}
+\end{figure}
+\FloatBarrier
+
+\begin{remark}[Numerical observation: boundary asymptotics as $\varepsilon \to 0^+$]
+For $\mathbf{w} = (1,1,\varepsilon)$ with $L = \ln(1/t_*)$, our numerical solutions over $\varepsilon \in [10^{-4}, 0.5]$ follow
+\[
+t_*(\varepsilon) \approx \varepsilon\bigl(L + \tfrac{1}{2}\bigr) \qquad\text{and}\qquad \alpha_*(\varepsilon) \approx \frac{1}{\varepsilon L}.
+\]
+At $\varepsilon = \BoundaryEpsMin$, exact root-finding yields $t_*/[\varepsilon(L+1/2)] = \BoundaryTRatio$ and $\alpha_*/[1/(\varepsilon L)] = \BoundaryAlphaRatio$ (with $\alpha_* t_* = \BoundaryAlphaTimesT$).
+\end{remark}
+
+\begin{conjecture}[Rational resonances]\label{conj:rat}
+Up to permutation of coordinates, the only primitive triples $\mathbf{w} = (w_1,w_2,w_3) \in \mathbb{Z}_{>0}^3$ for which the double positive root $t_*$ is rational (and hence $\alpha_*(\mathbf{w}) \in \mathbb{Q}$) are $\mathbf{w}=(1,1,1)$ ($t_*=1/2$, $\alpha_*=4$) and $\mathbf{w}=(1,2,3)$ ($t_*=2/3$, $\alpha_*=297/64$).
+\end{conjecture}
+Our automated search over all primitive triples with $W \le 40$ (denominator $\le 30$) found only these two solutions.
+
+% ============================================================================
+\section{Discussion and Open Problems}
+This note establishes exact positivity thresholds for two infinite families of oblique planar slices of the $d$-dimensional GRZ family~\eqref{eq:grz} and demonstrates via $\mathbf{w}=(7,7,3)$ that the complementary regime $m < k$ does not obey $\alpha_{\mathrm{pos}} = \alpha_*$. Two natural problems remain open:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Exact threshold for $m < k$:} determine $\alpha_{\mathrm{pos}}(k,\dots,k,m)$ for $k \ge 2$ and $m < k$, and characterize the subset of pairs $(k,m)$ where $\alpha_{\mathrm{pos}} = \alpha_*$.
+  \item \textbf{Finiteness of rational resonances:} prove or disprove \cref{conj:rat}.
+\end{enumerate}
+
+\section*{Data and Code Availability}
+All exact arithmetic scripts (\texttt{scripts/run\_experiments.py}), figure generators (\texttt{scripts/make\_figures.py}), test suites (\texttt{tests/test\_oblique\_slices.py}), and datasets are planned for open archive at \url{https://github.com/jlcostumero/Octet-Pascal-Oblique-Slices} under CC-BY-4.0.
+
+\section*{Declarations}
+\noindent\textbf{Funding and Conflicts of Interest.} Independent self-funded research with no external funding or competing financial interests. This work is released as an open-access publication under CC-BY-4.0. \\
+\noindent\textbf{AI-Assistance Statement.} AI assistants (large language models) proposed key proof ideas (including the renewal decomposition in \cref{thm:A}, the complete factorization in \cref{thm:B}, the monotonicity lemma \cref{lem:mono}, and the counterexample \cref{prop:773}), and assisted with Python/\texttt{SymPy} scripting, LaTeX formatting, and adversarial drafting review. Algebraic identities and finite numerical instances were checked with exact arithmetic and \texttt{SymPy} scripts (which do not replace human verification of general proofs). The author is responsible for verifying all arguments prior to submission and takes full responsibility for the final content.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

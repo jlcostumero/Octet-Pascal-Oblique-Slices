@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this preprint, code, or dataset, please cite it as below."
+type: software
+title: "Exact Positivity Thresholds in Two Infinite Families of Oblique Planar Slices of the d-Dimensional GRZ Family"
+version: 1.0.0
+date-released: 2026-12-28
+license: CC-BY-4.0
+url: "https://github.com/jlcostumero/Octet-Pascal-Oblique-Slices"
+repository-code: "https://github.com/jlcostumero/Octet-Pascal-Oblique-Slices"
+authors:
+  - family-names: "Costumero Burgos"
+    given-names: "José Luis"
+    orcid: "https://orcid.org/0009-0009-6913-6954"
+keywords:
+  - rational generating functions
+  - coefficient positivity
+  - oblique planar slices
+  - Pringsheim's theorem
+  - renewal sequences
+  - Gillis-Reznick-Zeilberger family

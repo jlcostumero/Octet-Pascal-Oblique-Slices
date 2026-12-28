@@ -1,0 +1,49 @@
+{
+  "study_id": "OP-2026-01F",
+  "theorem_a_cases_tested": 120,
+  "theorem_a_cases_passed": 120,
+  "theorem_b_symbolic_remainders": {
+    "d3": "0",
+    "d4": "0",
+    "d5": "0",
+    "d6": "0"
+  },
+  "theorem_b_derivative_cases_tested": 12,
+  "theorem_b_derivative_cases_passed": 12,
+  "exact_check_225_alpha_4_first_neg": null,
+  "exact_check_225_alpha_401_first_neg": 1471,
+  "exact_check_225_alpha_star_first_neg": 27,
+  "exact_check_773_alpha_star": 4.4105366955,
+  "exact_check_773_s_star": 0.8725328,
+  "exact_check_773_below_first_neg": 543,
+  "simplex_total_primitive_triples": 287,
+  "simplex_counts": {
+    "pos_double": 143,
+    "neg_real": 42,
+    "complex": 102
+  },
+  "rational_resonances_W_le_40": [
+    {
+      "w": [
+        1,
+        1,
+        1
+      ],
+      "t_star": "1/2",
+      "alpha_star": "4"
+    },
+    {
+      "w": [
+        1,
+        2,
+        3
+      ],
+      "t_star": "2/3",
+      "alpha_star": "297/64"
+    }
+  ],
+  "boundary_eps_min": "0.0001",
+  "boundary_alpha_over_inv_eps_L_at_min": "0.9968350627",
+  "boundary_t_over_eps_L_plus_half_at_min": "0.9995648416",
+  "boundary_alpha_times_t_at_min": "1.0658556891"
+}

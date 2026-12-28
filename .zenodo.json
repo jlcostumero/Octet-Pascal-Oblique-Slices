@@ -1,0 +1,36 @@
+{
+  "title": "Exact Positivity Thresholds in Two Infinite Families of Oblique Planar Slices of the d-Dimensional GRZ Family",
+  "description": "Standalone mathematical preprint (OP-2026-01F) determining exact Taylor coefficient positivity thresholds for two infinite families of oblique planar slices of the d-dimensional Gillis-Reznick-Zeilberger rational generating function, together with reproducible exact arithmetic scripts, SymPy checks, datasets, figures, and unit tests.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Costumero Burgos, José Luis",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0009-6913-6954"
+    }
+  ],
+  "keywords": [
+    "rational generating functions",
+    "coefficient positivity",
+    "oblique planar slices",
+    "Pringsheim theorem",
+    "renewal sequences",
+    "Gillis-Reznick-Zeilberger family",
+    "analytic combinatorics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25465861",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25466122",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}
